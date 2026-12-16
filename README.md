@@ -1,16 +1,17 @@
-# *Sistema de Gestão de Buracos nas Ruas - RuaHole*
+# *Sistema de Gestão de Acidentes em Caicó - *
 
 # Descrição
 Este projeto é um site desenvolvido em Python, HTML e CSS.
-O objetivo é possibilitar que o usuário registre buracos que estão presentes em ruas.
+O objetivo é possibilitar que o usuário registre acidentes que estão presentes na cidade, para que os servidores públicos possam ter uma lista e dando maior comunicação entre a população e o estado.
 
 # Funcionalidades
-- Permite o usuário relatar e descrever problemas de buracos em ruas.
+- Permite o usuário relatar e descrever problemas na cidade.
 - É possível editar e apagar um formulário já enviado.
 - O usuário pode fechar a sessão.
 - Possibilita o usuário vizualizar formulários já enviados.
 - O usuário pode descrever detalhadamente o problema.
 - Verifica se todos os campos foram preenchidos.
+- Problemas já reolvidos podem ter o status alterados e ir para outra lista, para melhor organização.
 
 # Como rodar
 1. Baixe os arquivos do projeto.
