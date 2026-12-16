@@ -2,5 +2,27 @@
 {% block titulo %}Cadastro do Usuário{% endblock %}
 
 {% block conteudo %}
-    
+    <section>
+        <h2>Criar conta</h2>
+        
+        {% for message in get_flashed_messages() %}
+            <div>{{ message }}</div>
+        {% endfor %}
+
+        <form action="{{ url_for('auth.cadastro') }}" method="POST">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required placeholder="Seu E-mal">
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required placeholder="Sua senha (shhhhh)">
+
+            <button type="submit">Cadastrar</button>
+        </form>
+        
+        <p>Já tem uma conta? <a href="{{ url_for('auth.login') }}">Entrar</a></p>
+    </section>
+
 {% endblock %}
