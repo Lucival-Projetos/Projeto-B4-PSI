@@ -2,5 +2,15 @@
 {% block titulo %}Lista de Acidentes{% endblock %}
 
 {% block conteudo %}
-    
+    <h1>Lista de acidentes já Cadastrados</h1>
+    <ul>
+        {% for acidente in acidentes %}
+            <li>
+                <h2>Status: {{acidente.status}}</h2>
+                <h2>Gravidade: {{acidente.gravidade}}</h2>
+                <h3>Ocorrido da Rua: {{acidente.rua}}, Bairro: {{acidente.bairro}}</h3>
+                <p>{{acidente.detalhes}}</p>
+            </li>
+        {% endfor %}
+    </ul>
 {% endblock %}

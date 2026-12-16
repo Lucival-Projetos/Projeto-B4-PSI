@@ -12,6 +12,7 @@
             <ul>
                 <li><a href="{{ url_for('index') }}">Início</a></li>
                 <li><a href="{{ url_for('acidentes.lista') }}">Acidentes</a></li>
+                <li><a href="{{ url_for('acidentes.cadastro_acidente') }}">Cadastrar uma ocorrencia</a></li>
                 {% if current_user.is_authenticated %}
                     <li><a href="{{ url_for('auth.conta') }}">Minha conta</a></li>
                     <li><a href="{{ url_for('auth.logout') }}">Sair</a></li>

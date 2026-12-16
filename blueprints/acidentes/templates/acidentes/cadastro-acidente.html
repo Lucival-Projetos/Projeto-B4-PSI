@@ -2,5 +2,44 @@
 {% block titulo %}Cadastro de Acidente{% endblock %}
 
 {% block conteudo %}
-    
+    <section>
+        <h2>Cadastrar ocorrência de Acidente</h2>
+        
+        {% for message in get_flashed_messages() %}
+            <div>{{ message }}</div>
+        {% endfor %}
+
+        <form action="{{ url_for('acidentes.cadastro_acidente') }}" method="POST">
+            <label for="detalhes">Detalhes</label>
+            <input type="text" id="detalhes" name="detalhes" required placeholder="descreva a ocorrência de forma direta, trazendo os detalhes importantes.">
+
+            <label for="status">Status da ocorrência</label>
+            <select name="status" id="status">
+                <option value="Necessita Resolução">Ajuda imediata</option>
+                <option value="Já controlada">Controlada</option>
+            </select>
+
+            <label for="gravidade">Gravidade da ocorrência</label>
+            <select name="gravidade" id="gravidade">
+                <option value="Leve">Leve</option>
+                <option value="Média">Média</option>
+                <option value="Fatal">Fatalidades registradas</option>
+            </select>
+
+            <label for="rua">Rua da ocorrência</label>
+            <input type="text" name="rua" id="rua" required placeholder="digite a rua onde ocorreu o acidente">
+
+            <label for="bairro">Bairro da ocorrência</label>
+            <input type="text" name="bairro" id="bairro" required placeholder="digite o nome do bairro onde ocorreu o acidente">
+
+            <label for="usuario">Usuário</label>
+            <select name="usuario" id="usuario">
+                {% for usuario in usuarios %}
+                    <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+    </section>
 {% endblock %}
