@@ -3,5 +3,37 @@
 
 
 {% block conteudo %}
-    
+    <section>
+        <h2>Editar ocorrência de acidente</h2>
+
+        {% for message in get_flashed_messages() %}
+            <div>{{ message }}</div>
+        {% endfor %}
+
+        <form action="{{ url_for('acidentes.editar_acidente', acidente_id=acidente.id) }}" method="POST">
+            <label for="detalhes">Detalhes</label>
+            <input type="text" id="detalhes" name="detalhes" value="{{ acidente.detalhes }}" required>
+
+            <label for="status">Status da ocorrência</label>
+            <select name="status" id="status">
+                <option value="Necessita Resolução" {% if acidente.status == 'Necessita Resolução' %}selected{% endif %}>Ajuda imediata</option>
+                <option value="Já controlada" {% if acidente.status == 'Já controlada' %}selected{% endif %}>Controlada</option>
+            </select>
+
+            <label for="gravidade">Gravidade da ocorrência</label>
+            <select name="gravidade" id="gravidade">
+                <option value="Leve" {% if acidente.gravidade == 'Leve' %}selected{% endif %}>Leve</option>
+                <option value="Média" {% if acidente.gravidade == 'Média' %}selected{% endif %}>Média</option>
+                <option value="Fatal" {% if acidente.gravidade == 'Fatal' %}selected{% endif %}>Fatalidades registradas</option>
+            </select>
+
+            <label for="rua">Rua da ocorrência</label>
+            <input type="text" name="rua" id="rua" value="{{ acidente.rua }}" required>
+
+            <label for="bairro">Bairro da ocorrência</label>
+            <input type="text" name="bairro" id="bairro" value="{{ acidente.bairro }}" required>
+
+            <button type="submit">Salvar alterações</button>
+        </form>
+    </section>
 {% endblock %}

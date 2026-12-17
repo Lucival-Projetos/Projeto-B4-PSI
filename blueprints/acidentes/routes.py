@@ -1,4 +1,4 @@
-from flask import flash, redirect, render_template, request, url_for
+from flask import abort, flash, redirect, render_template, request, url_for
 from sqlalchemy import select
 
 from blueprints.acidentes import acidentes_bp
@@ -43,6 +43,27 @@ def cadastro_acidente():
         usuarios = db.execute(select(Usuario)).scalars().all()
 
     return render_template('acidentes/cadastro-acidente.html', usuarios=usuarios)
+
+
+@acidentes_bp.route('/editar-acidente/<int:acidente_id>', methods=['GET', 'POST'])
+def editar_acidente(acidente_id):
+    with SessionLocal() as db:
+        acidente = db.get(Acidente, acidente_id)
+        if acidente is None:
+            abort(404)
+
+        if request.method == 'POST':
+            acidente.detalhes = request.form['detalhes']
+            acidente.status = request.form['status']
+            acidente.gravidade = request.form['gravidade']
+            acidente.rua = request.form['rua']
+            acidente.bairro = request.form['bairro']
+            db.commit()
+            flash("Ocorrência atualizada com Sucesso!")
+            return redirect(url_for('acidentes.lista'))
+
+        return render_template('acidentes/editar-acidente.html', acidente=acidente)
+
 
 @acidentes_bp.route('/listar-acidentes', methods=['GET', 'POST'])
 def lista():
