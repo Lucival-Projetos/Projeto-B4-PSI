@@ -3,5 +3,15 @@
 
 
 {% block conteudo %}
-    
+    <section>
+        <h1>Detalhes do acidente #{{ acidente.id }}</h1>
+        <p><strong>Status:</strong> {{ acidente.status }}</p>
+        <p><strong>Gravidade:</strong> {{ acidente.gravidade }}</p>
+        <p><strong>Endereço:</strong> {{ acidente.rua }}, {{ acidente.bairro }}</p>
+        <p><strong>Descrição:</strong> {{ acidente.detalhes }}</p>
+        <p><strong>Registrado por:</strong> {{ acidente.usuario.nome }}</p>
+
+        <a href="{{ url_for('acidentes.lista') }}">Voltar para a lista</a>
+        <a href="{{ url_for('acidentes.editar_acidente', acidente_id=acidente.id) }}">Editar ocorrência</a>
+    </section>
 {% endblock %}

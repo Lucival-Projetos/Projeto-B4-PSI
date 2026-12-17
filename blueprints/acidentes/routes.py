@@ -65,6 +65,16 @@ def editar_acidente(acidente_id):
         return render_template('acidentes/editar-acidente.html', acidente=acidente)
 
 
+@acidentes_bp.route('/detalhe-acidente/<int:acidente_id>')
+def detalhe_acidente(acidente_id):
+    with SessionLocal() as db:
+        acidente = db.get(Acidente, acidente_id)
+        if acidente is None:
+            abort(404)
+
+        return render_template('acidentes/detalhe-acidente.html', acidente=acidente)
+
+
 @acidentes_bp.route('/listar-acidentes', methods=['GET', 'POST'])
 def lista():
     with SessionLocal() as db:
