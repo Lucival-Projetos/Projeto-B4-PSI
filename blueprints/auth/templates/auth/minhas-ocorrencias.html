@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Minhas ocorrências{% endblock %}
+{% block conteudo %}
+<h1>Minhas ocorrências</h1>
+{% for message in get_flashed_messages() %}<p>{{ message }}</p>{% endfor %}
+{% if ocorrencias %}
+<ul>
+    {% for ocorrencia in ocorrencias %}
+    <li>
+        <h2>{{ ocorrencia.rua }}, {{ ocorrencia.bairro }}</h2>
+        <p><strong>Status:</strong> {{ ocorrencia.status }}</p>
+        <p><strong>Gravidade:</strong> {{ ocorrencia.gravidade }}</p>
+        <p>{{ ocorrencia.detalhes }}</p>
+        <a href="{{ url_for('acidentes.detalhe_acidente', acidente_id=ocorrencia.id) }}">Ver detalhes</a>
+        <a href="{{ url_for('acidentes.editar_acidente', acidente_id=ocorrencia.id) }}">Editar</a>
+        <form action="{{ url_for('acidentes.excluir_acidente', acidente_id=ocorrencia.id) }}" method="POST">
+            <button type="submit">Excluir ocorrência</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Você ainda não cadastrou ocorrências.</p>
+{% endif %}
+<a href="{{ url_for('auth.conta') }}">Voltar para Minha conta</a>
+{% endblock %}
