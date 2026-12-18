@@ -18,7 +18,8 @@ O objetivo é possibilitar que o usuário registre acidentes que estão presente
 2. Abra seu editor de código desejado e abra a pasta do arquivo.
 3. Crie um ambiente.
 4. Instale os requirements.
-5. Rode o projeto e abra no navegador.
+5. Antes de rodar o app.py rode o seed.py
+6. Rode o projeto e abra no navegador.
 
 # Grupo
 - Alisson Bezerra Cândido da Silva
