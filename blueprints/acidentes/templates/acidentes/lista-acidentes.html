@@ -1,18 +1,47 @@
 {% extends "base.html" %}
-{% block titulo %}Lista de Acidentes{% endblock %}
+{% block titulo %}Lista de Ocorrências{% endblock %}
 
 {% block conteudo %}
-    <h1>Lista de acidentes já Cadastrados</h1>
-    <ul>
-        {% for acidente in acidentes %}
-            <li>
-                <h2>Status: {{acidente.status}}</h2>
-                <h2>Gravidade: {{acidente.gravidade}}</h2>
-                <h3>Ocorrido da Rua: {{acidente.rua}}, Bairro: {{acidente.bairro}}</h3>
-                <p>{{acidente.detalhes}}</p>
-                <a href="{{ url_for('acidentes.detalhe_acidente', acidente_id=acidente.id) }}">Ver detalhes</a>
-                <a href="{{ url_for('acidentes.editar_acidente', acidente_id=acidente.id) }}">Editar ocorrência</a>
-            </li>
-        {% endfor %}
-    </ul>
+<h1>Ocorrências cadastradas</h1>
+
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<form action="{{ url_for('acidentes.lista') }}" method="GET">
+    <label for="busca">Pesquisar por rua, bairro ou descrição</label>
+    <input type="text" id="busca" name="busca" value="{{ busca }}" placeholder="Digite sua pesquisa">
+
+    <label for="status">Status</label>
+    <select name="status" id="status">
+        <option value="">Todos</option>
+        <option value="Necessita Resolução" {% if status == 'Necessita Resolução' %}selected{% endif %}>Ajuda imediata</option>
+        <option value="Já controlada" {% if status == 'Já controlada' %}selected{% endif %}>Controlada</option>
+    </select>
+    <button type="submit">Filtrar</button>
+    <a href="{{ url_for('acidentes.lista') }}">Limpar filtro</a>
+</form>
+
+{% if acidentes %}
+<ul>
+    {% for acidente in acidentes %}
+    <li>
+        <h2>Status: {{ acidente.status }}</h2>
+        <h3>Gravidade: {{ acidente.gravidade }}</h3>
+        <p>{{ acidente.rua }}, {{ acidente.bairro }}</p>
+        <p>{{ acidente.detalhes }}</p>
+        <p>Registrado por: {{ acidente.usuario.nome }}</p>
+        <a href="{{ url_for('acidentes.detalhe_acidente', acidente_id=acidente.id) }}">Ver detalhes</a>
+        {% if current_user.is_authenticated and current_user.id == acidente.id_usuario %}
+            <a href="{{ url_for('acidentes.editar_acidente', acidente_id=acidente.id) }}">Editar</a>
+            <form action="{{ url_for('acidentes.excluir_acidente', acidente_id=acidente.id) }}" method="POST">
+                <button type="submit">Excluir</button>
+            </form>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Nenhuma ocorrência encontrada.</p>
+{% endif %}
 {% endblock %}
