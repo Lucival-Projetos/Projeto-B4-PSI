@@ -27,3 +27,6 @@ O objetivo é possibilitar que o usuário registre acidentes que estão presente
 - Gabriel de Medeiros Lima 
 - Lucival dos Santos Alves 
 - Manoel Victor Lopes de Medeiros
+
+# Observação
+- Foi feito o uso de IAs generativas para criar o arquivo CSS e o arquivo .gitignore
