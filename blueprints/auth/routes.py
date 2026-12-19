@@ -1,3 +1,4 @@
+
 from flask import redirect, render_template, request, url_for, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy import select
@@ -18,17 +19,30 @@ def cadastro():
         if not nome or not email or not senha.strip():
             flash('Preencha todos os campos.')
             return redirect(url_for('auth.cadastro'))
+
         if len(nome) > 100 or len(email) > 120 or '@' not in email:
             flash('Informe um nome e um e-mail válidos.')
             return redirect(url_for('auth.cadastro'))
 
+        # Verifica se a senha possui pelo menos 6 caracteres
+        if len(senha) < 6:
+            flash('A senha deve ter pelo menos 6 caracteres.')
+            return redirect(url_for('auth.cadastro'))
+
         with SessionLocal() as db:
-            existente = db.execute(select(Usuario).where(Usuario.email == email)).scalar_one_or_none()
+            existente = db.execute(
+                select(Usuario).where(Usuario.email == email)
+            ).scalar_one_or_none()
+
             if existente:
                 flash('E-mail já cadastrado!')
                 return redirect(url_for('auth.cadastro'))
 
-            usuario = Usuario(nome=nome, email=email, senha=generate_password_hash(senha))
+            usuario = Usuario(
+                nome=nome,
+                email=email,
+                senha=generate_password_hash(senha)
+            )
             db.add(usuario)
             db.commit()
 
@@ -45,10 +59,14 @@ def login():
         senha = request.form.get('senha', '')
 
         with SessionLocal() as db:
-            usuario = db.execute(select(Usuario).where(Usuario.email == email)).scalar_one_or_none()
+            usuario = db.execute(
+                select(Usuario).where(Usuario.email == email)
+            ).scalar_one_or_none()
+
             if not usuario or not check_password_hash(usuario.senha, senha):
                 flash('Usuário ou senha inválidos!')
                 return redirect(url_for('auth.login'))
+
             login_user(usuario)
 
         flash('Usuário logado com sucesso!')
@@ -89,18 +107,25 @@ def editar_conta():
         if not nome or not email:
             flash('Preencha todos os campos.')
             return redirect(url_for('auth.editar_conta'))
+
         if len(nome) > 100 or len(email) > 120 or '@' not in email:
             flash('Informe um nome e um e-mail válidos.')
             return redirect(url_for('auth.editar_conta'))
 
         with SessionLocal() as db:
             usuario = db.get(Usuario, current_user.id)
-            email_existente = db.execute(select(Usuario).where(
-                Usuario.email == email, Usuario.id != current_user.id
-            )).scalar_one_or_none()
+
+            email_existente = db.execute(
+                select(Usuario).where(
+                    Usuario.email == email,
+                    Usuario.id != current_user.id
+                )
+            ).scalar_one_or_none()
+
             if email_existente:
                 flash('Este e-mail já está cadastrado.')
                 return redirect(url_for('auth.editar_conta'))
+
             usuario.nome = nome
             usuario.email = email
             db.commit()
@@ -123,9 +148,11 @@ def alterar_senha():
         if not senha.strip() or not confirmar_senha.strip():
             flash('Preencha os dois campos de senha.')
             return redirect(url_for('auth.alterar_senha'))
+
         if senha != confirmar_senha:
             flash('As senhas não coincidem.')
             return redirect(url_for('auth.alterar_senha'))
+
         if len(senha) < 6:
             flash('A senha deve ter pelo menos 6 caracteres.')
             return redirect(url_for('auth.alterar_senha'))
@@ -145,22 +172,41 @@ def alterar_senha():
 @login_required
 def minhas_ocorrencias():
     with SessionLocal() as db:
-        ocorrencias = db.execute(select(Acidente).where(
-            Acidente.id_usuario == current_user.id
-        ).order_by(Acidente.id.desc())).scalars().all()
-        return render_template('auth/minhas-ocorrencias.html', ocorrencias=ocorrencias)
+        ocorrencias = db.execute(
+            select(Acidente).where(
+                Acidente.id_usuario == current_user.id
+            ).order_by(Acidente.id.desc())
+        ).scalars().all()
+
+        return render_template(
+            'auth/minhas-ocorrencias.html',
+            ocorrencias=ocorrencias
+        )
 
 
 @auth_bp.route('/conta/estatisticas')
 @login_required
 def estatisticas_ocorrencias():
     with SessionLocal() as db:
-        ocorrencias = db.execute(select(Acidente).where(
-            Acidente.id_usuario == current_user.id
-        )).scalars().all()
+        ocorrencias = db.execute(
+            select(Acidente).where(
+                Acidente.id_usuario == current_user.id
+            )
+        ).scalars().all()
+
         estatisticas = {
             'total': len(ocorrencias),
-            'necessitam_resolucao': sum(1 for item in ocorrencias if item.status == 'Necessita Resolução'),
-            'controladas': sum(1 for item in ocorrencias if item.status == 'Já controlada'),
+            'necessitam_resolucao': sum(
+                1 for item in ocorrencias
+                if item.status == 'Necessita Resolução'
+            ),
+            'controladas': sum(
+                1 for item in ocorrencias
+                if item.status == 'Já controlada'
+            ),
         }
-        return render_template('auth/estatisticas-ocorrencias.html', estatisticas=estatisticas)
+
+        return render_template(
+            'auth/estatisticas-ocorrencias.html',
+            estatisticas=estatisticas
+        )
